@@ -4,68 +4,437 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Keep-In-Touch (KIT): Preserving Task-Critical Contact in Humanoid Loco-Manipulation Using Generated Human Video</title>
-  <link rel="canonical" href="https://hojjunekim.github.io/kit">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      display: grid;
-      min-height: 100vh;
-      min-height: 100svh;
-      place-items: center;
-      padding: 3rem clamp(1.15rem, 5vw, 5rem);
-      background: #fafaf7;
-      color: #192733;
-      text-align: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-    }
-    main { width: min(100%, 66rem); }
-    h1 {
-      margin: 0 auto;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.65rem, 3.38vw, 3.35rem);
-      font-weight: 400;
-      line-height: 1.16;
-      letter-spacing: -.025em;
-      text-wrap: balance;
-    }
-    h1 span { display: block; color: #13665c; margin-bottom: .28em; }
-    .authors {
-      margin: 2rem auto 0;
-      color: #465765;
-      font-size: clamp(1rem, 1.36vw, 1.18rem);
-      line-height: 1.85;
-      text-wrap: balance;
-    }
-    .authors span { white-space: nowrap; }
-    .status {
-      margin: 0;
-      color: #13665c;
-      font-size: .84rem;
-      font-weight: 600;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-    .status::before {
-      display: block;
-      content: "";
-      width: 2.75rem;
-      height: 1px;
-      margin: 2.75rem auto 1.8rem;
-      background: #8eafa8;
-    }
-    @media (max-width: 46rem) {
-      h1 { max-width: 22em; }
-      .authors { max-width: 24em; margin-top: 1.5rem; }
-      .status::before { margin: 2rem auto 1.5rem; }
-    }
-  </style>
+  <meta name="description" content="KIT learns humanoid manipulation skills from a single generated human video per task. Watch a Unitree G1 perform the skills and explore how it preserves contact.">
+  <link rel="canonical" href="https://hojjunekim.github.io/kit/">
+  <meta name="citation_title" content="Keep-In-Touch (KIT): Preserving Task-Critical Contact in Humanoid Loco-Manipulation Using Generated Human Video">
+  <meta name="citation_author" content="Hojune Kim">
+  <meta name="citation_author" content="Vishal Subbiah">
+  <meta name="citation_author" content="Kota Kondo">
+  <meta name="citation_author" content="Evonne Johnson">
+  <meta name="citation_author" content="Timothy Chen">
+  <meta name="citation_author" content="Mac Schwager">
+  <meta name="citation_publication_date" content="2026/12/22">
+  <meta name="citation_arxiv_id" content="2612.37691">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.37691">
+  <meta property="og:url" content="https://hojjunekim.github.io/kit/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Keep-In-Touch (KIT): Preserving Task-Critical Contact in Humanoid Loco-Manipulation Using Generated Human Video">
+  <meta property="og:description" content="KIT learns humanoid manipulation skills from a single generated human video per task. Watch a Unitree G1 perform the skills and explore how it preserves contact.">
+  <meta property="og:image" content="https://hojjunekim.github.io/kit/static/images/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Unitree G1 waving on a box, towing a suitcase and loading a hand truck.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Keep-In-Touch (KIT): Preserving Task-Critical Contact in Humanoid Loco-Manipulation Using Generated Human Video">
+  <meta name="twitter:description" content="KIT learns humanoid manipulation skills from a single generated human video per task. Watch a Unitree G1 perform the skills and explore how it preserves contact.">
+  <meta name="twitter:image" content="https://hojjunekim.github.io/kit/static/images/preview.jpg">
+  <meta name="twitter:image:alt" content="Unitree G1 waving on a box, towing a suitcase and loading a hand truck.">
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="stylesheet" href="static/css/style.css">
+  <noscript>
+    <style>
+      .top,.skip,.showcase,#copy-bib,main>section:not(#overview):not(#bibtex){display:none}
+      .static-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw}
+      .static-overview img{border-radius:6px}
+      .static-overview+.note{margin:1em auto;text-align:center}
+      .static-overview+.note a{text-decoration:underline}
+    </style>
+  </noscript>
+  <script src="static/js/validation.js" defer></script>
+  <script src="static/motion/contacts.js" defer></script>
+  <script src="static/js/experiments.js" defer></script>
+  <script src="static/js/main.js" defer></script>
+  <script src="static/js/horizon.js" defer></script>
+  <script src="static/js/lab.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1><span>Keep-In-Touch (KIT):</span> Preserving Task-Critical Contact in Humanoid Loco-Manipulation Using Generated Human Video</h1>
-    <p class="authors"><span>Hojune Kim</span>, <span>Vishal Subbiah</span>, <span>Kota Kondo</span>, <span>Evonne Johnson</span>, <span>Timothy Chen</span>, <span>Mac Schwager</span></p>
-    <p class="status">Coming soon</p>
-  </main>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></symbol>
+  <symbol id="document" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8.5 12h7m-7 4h7"/></symbol>
+  <symbol id="cite" viewBox="0 0 24 24"><path d="M9 5H6a2 2 0 0 0-2 2v3l-2 2 2 2v3a2 2 0 0 0 2 2h3M15 5h3a2 2 0 0 1 2 2v3l2 2-2 2v3a2 2 0 0 1-2 2h-3"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M12 5 5 12l7 7m-7-7h15"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7m7-7H4"/></symbol>
+  <symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 2 8M4 4v6h6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V5q0-2 2-2h9a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M5 12 12 5l7 7M12 5v15"/></symbol>
+</svg>
+<a href="#inputs" class="skip">Skip to generated demonstrations</a>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#overview" aria-label="Keep-In-Touch home">KIT</a>
+    <nav id="navigation" aria-label="Main">
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#inputs">Inputs</a>
+      <a href="#contact">Contacts</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#method">Method</a>
+      <a href="#skills">Simulation</a>
+      <a href="#results">Results</a>
+      <a href="#mocap">OMOMO</a>
+      <a href="#bibtex">Citation</a>
+    </nav>
+    <button class="mobile" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><svg><use href="#menu"/></svg></button>
+  </div>
+</header>
+<main>
+<section id="overview" aria-labelledby="project-name">
+  <header class="paper-heading wrap">
+    <h1 id="project-name">Keep-In-Touch (KIT): Preserving <span>Task-Critical</span> Contact in Humanoid <span>Loco-Manipulation</span> Using Generated Human Video</h1>
+    <ul class="authors">
+      <li>Hojune Kim<sup>1</sup></li>
+      <li>Vishal Subbiah<sup>2</sup></li>
+      <li>Kota Kondo<sup>1</sup></li>
+      <li>Evonne Johnson<sup>2</sup></li>
+      <li>Timothy Chen<sup>1</sup></li>
+      <li>Mac Schwager<sup>1</sup></li>
+    </ul>
+    <p class="affils"><span><sup>1</sup>Stanford University</span><span><sup>2</sup>Rovo Labs</span></p>
+    <div class="resources">
+      <a class="paper" href="https://arxiv.org/pdf/2612.37691" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#document"/></svg>Paper (PDF)</a>
+      <a class="arxiv" href="https://arxiv.org/abs/2612.37691" target="_blank" rel="noopener" aria-label="arXiv abstract, 2612.37691"><svg aria-hidden="true"><use href="#external"/></svg>arXiv</a>
+      <a href="#bibtex"><svg aria-hidden="true"><use href="#cite"/></svg>BibTeX</a>
+    </div>
+  </header>
+  <div class="wrap showcase" role="region" aria-label="Selected Unitree G1 demonstrations">
+    <div id="covers" class="media-grid"></div>
+    <div class="reel-bar">
+      <button class="circle" id="reel-toggle" aria-label="Pause robot videos"></button>
+      <span>Unitree G1 demonstrations</span>
+      <a class="text-link" href="#hardware">All hardware videos <svg aria-hidden="true"><use href="#right"/></svg></a>
+      <div class="stepper">
+        <button class="circle" id="prev" aria-label="Previous demonstration"><svg><use href="#left"/></svg></button>
+        <button class="circle" id="next" aria-label="Next demonstration"><svg><use href="#right"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <noscript>
+    <div class="wrap static-overview">
+      <img src="static/images/cover/A1.jpg" alt="G1 stepping onto a box and waving">
+      <img src="static/images/cover/B2.jpg" alt="G1 towing an empty suitcase">
+      <img src="static/images/cover/C1.jpg" alt="G1 loading a hand truck">
+    </div>
+    <p class="wrap note">Enable JavaScript for the interactive demonstrations or <a href="https://arxiv.org/pdf/2612.37691">read the paper on arXiv (PDF)</a>.</p>
+  </noscript>
+  <div class="wrap intro">
+    <h2>Learning whole-body skills from generated video</h2>
+    <p>Given a scene image, an instruction and measured object dimensions, KIT learns a skill from one generated human video. It tracks which body parts touch each surface, where and for how long. These contacts guide human reconstruction, motion transfer to the G1 and policy learning.</p>
+  </div>
+</section>
+<section id="inputs" class="band" aria-labelledby="inputs-title">
+  <div class="wrap pad">
+    <div class="input-heading">
+      <h2 class="over" id="inputs-title">Generated human demonstrations</h2>
+      <button id="show-starts" class="text-link" aria-controls="input-player"><svg aria-hidden="true"><use href="#restart"/></svg>Show starting frames</button>
+    </div>
+    <div id="shared-scene" class="input-source">
+      <h3>One scene, three instructions</h3>
+      <figure>
+        <img src="static/images/method/start.jpg" alt="A person standing to the right of a wide box" width="752" height="400" loading="lazy">
+        <figcaption>Shared starting image</figcaption>
+      </figure>
+    </div>
+    <div id="shared-instruction" class="input-source">
+      <h3>One instruction, three scenes</h3>
+      <blockquote id="instruction">“Load the box onto the wheeled object, then move the loaded object toward image-left, park it stably, release it, and finish standing idle beside it.”</blockquote>
+    </div>
+    <div class="player" id="input-player"></div>
+  </div>
+</section>
+<section id="contact" class="band" aria-labelledby="contact-title">
+  <div class="wrap pad">
+    <p class="over">Whole-body contact</p>
+    <h2 id="contact-title">Support and balance on the G1</h2>
+    <div class="source-row">
+      <div class="switch" id="actions" role="group" aria-label="Select a whole-body skill"></div>
+      <button class="text-link" id="key-pose"></button>
+    </div>
+    <p id="action-detail" aria-live="polite"></p>
+    <div id="body-player" class="player"></div>
+    <div id="body-view" hidden>
+      <canvas tabindex="0" aria-label="G1 motion reference. Drag or use the arrow keys to rotate. Plus and minus zoom. Home resets the camera."></canvas>
+      <div class="view-tools">
+        <button data-camera="-" aria-label="Zoom out" title="Zoom out">−</button>
+        <button data-camera="+" aria-label="Zoom in" title="Zoom in">+</button>
+        <button data-camera="Home" aria-label="Reset 3D camera" title="Reset camera"><svg><use href="#restart"/></svg></button>
+      </div>
+      <span>Drag to rotate</span>
+    </div>
+    <div class="timeline whole">
+      <div class="row"><h3>Contacts in the demonstration</h3><div class="legend"><span>Floor</span><span>Box</span></div></div>
+      <div class="bars" id="contact-bars"></div>
+      <div id="active-contacts"></div>
+      <p class="note" id="contact-note">Select a colored interval to inspect a contact. The labels come from the human demonstration. The robot motion is a kinematic reference.</p>
+    </div>
+  </div>
+</section>
+<section id="hardware" class="wrap pad" aria-labelledby="hardware-title">
+  <p class="over">Hardware</p>
+  <h2 id="hardware-title">From human motion to the Unitree G1</h2>
+  <p class="lead">Compare the generated video, the robot reference and the learned policy on hardware.</p>
+  <div class="hardware-menu" role="group" aria-label="Hardware demonstrations"></div>
+  <p id="robot-detail" aria-live="polite"></p>
+  <div class="player" id="robot"></div>
+  <p class="note">The hardware videos show selected runs at the G1’s own pace. OptiTrack supplies pelvis and object poses. Success rates are measured in simulation.</p>
+</section>
+<section id="method" class="band" aria-labelledby="method-heading">
+  <div class="wrap pad">
+    <p class="over">Method</p>
+    <h2 id="method-heading">How KIT transfers contacts to the G1</h2>
+    <nav class="method-links" aria-label="Method walkthrough">
+      <a href="#transfer">01 &nbsp; Motion transfer</a>
+      <a href="#starts">02 &nbsp; Randomized starts</a>
+      <a href="#world-model">03 &nbsp; World model training</a>
+      <a href="#load-comparison">04 &nbsp; KIT and PPO</a>
+    </nav>
+    <article class="experiment" id="transfer">
+      <div class="row">
+        <h3>From a human grasp to a three-fingered hand</h3>
+        <div id="transfer-tasks" class="switch" role="group" aria-label="Transfer example"></div>
+      </div>
+      <p class="explain">We fit the human body and hands to the video, then adjust the robot’s waist, arms and fingers to reach the same contact patches.</p>
+      <div class="view-row"><div class="minor-tabs" id="transfer-mode" role="group" aria-label="Camera and motion segment"></div><span id="transfer-info"></span></div>
+      <div id="transfer-player" class="player"></div>
+      <p id="transfer-description" class="note"></p>
+    </article>
+    <article class="experiment" id="starts">
+      <div class="row">
+        <h3>Randomizing the robot and box positions</h3>
+        <div class="switch" id="start-tasks" role="group" aria-label="Randomized training examples"></div>
+      </div>
+      <p class="explain">The carrier stays in place. MotionBricks generates a walk from each new starting pose. KIT shifts the reach and grasp with the box, then blends the carry back into the original placement motion.</p>
+      <div class="layout-lab">
+        <div id="layout-player" class="player"></div>
+        <div class="path-key">
+          <div class="path-title"><h4>Approach paths</h4><button id="path-focus" aria-pressed="false">Enlarge A</button></div>
+          <div class="paths" id="paths"></div>
+          <div class="path-legend"><span>G1 pelvis</span><span>Box</span></div>
+          <div id="path-buttons" role="group" aria-label="Highlight training layout"></div>
+          <output id="path-readout"></output>
+        </div>
+      </div>
+      <p class="note">Select one of six training references to follow the robot and box from above. Offsets are relative to the demonstration.</p>
+    </article>
+    <article class="experiment" id="world-model">
+      <h3>Training the policy with a world model</h3>
+      <p class="explain">KIT’s world model predicts joint motion, robot and object poses and velocities, and hand contact loads. During training, the policy acts on its predictions for 32 steps (0.64 s).</p>
+      <div class="player" id="task-forecast"></div>
+      <p class="note" id="task-key">The solid robot follows the simulator. Translucent poses show the predicted motion at 0.64 s intervals. Every 3.2 s, KIT starts a new forecast from the simulator state. <strong>Red hands</strong> indicate predicted contact.</p>
+      <div class="roll-update">
+        <div class="return-flow" aria-hidden="true">
+          <span>Policy action</span><i></i><span>Predicted state and contact</span><i></i><span>Rewards and value</span>
+          <div class="return-arrow"><b>Policy gradient</b></div>
+        </div>
+        <p>For reinforcement learning, KIT combines rewards for tracking, support and contact with the estimated value of the final state. Gradients flow back through the rollout to improve the policy’s joint and hand commands.</p>
+      </div>
+      <details id="training-rollout">
+        <summary>Step through a 32-step prediction</summary>
+        <div class="row">
+          <h4>Hand truck</h4>
+          <div id="rollout-cases" class="switch" role="group" aria-label="Imagined motion"></div>
+        </div>
+        <div id="rollout">
+          <div class="roll-play">
+            <div class="forecast-key">
+              <span>Current pose</span><span>Future poses</span><span>Contact</span>
+            </div>
+            <div class="roll-frame" id="roll-current" role="img" aria-describedby="roll-source"></div>
+            <span class="sr" id="roll-source">The solid pose advances through the prediction. Translucent poses show the remaining motion. Red hands indicate predicted contact.</span>
+            <div class="transport">
+              <button class="toggle"></button>
+              <input id="roll-step" type="range" min="0" max="32" value="0" step="1" aria-label="Inspect a step in the imagined rollout">
+              <output id="roll-clock" for="roll-step" aria-live="off"></output>
+              <select id="roll-speed" aria-label="Rollout playback speed">
+                <option value="0.125">⅛×</option><option value="0.25" selected>¼×</option><option value="0.5">½×</option><option value="1">1×</option>
+              </select>
+            </div>
+          </div>
+          <div class="roll-data">
+            <div class="roll-head"><h4>Imagined rollout</h4><span>0.64 s at 50 Hz</span></div>
+            <div id="roll-future" role="group" aria-label="Jump to a predicted state"></div>
+            <p id="roll-result" aria-live="polite"></p>
+            <div class="roll-head roll-state">
+              <h4 id="roll-counter">Initial state</h4>
+              <div class="minor-tabs" id="roll-mode" role="group" aria-label="State measurements"></div>
+            </div>
+            <div id="roll-values"></div>
+            <p class="note" id="roll-note">Red marks predicted hand contact.</p>
+          </div>
+        </div>
+      </details>
+      <details id="world-validation">
+        <summary>Compare predictions with the physics simulator</summary>
+        <div class="row">
+          <h4>Hand contact over 3.2 seconds</h4>
+          <div id="world-phases" class="switch" role="group" aria-label="Choose a separate 3.2-second forecast"></div>
+        </div>
+        <p class="explain">These validation clips extend beyond the training horizon. Each phase starts from a shared simulator state. The policy then runs independently in the world model and the simulator.</p>
+        <div id="prediction" class="player"></div>
+        <p class="load-caption" id="phase-observation" aria-live="polite"></p>
+        <p class="note" id="load-scale">Blue marks the right hand in both views. The bars show its mean load over the last 0.2 s, with each sample scaled from 0 (no load) to 1 (1 N or more).</p>
+        <details id="forecast-detail">
+          <summary>Inspect the raw contact and motion traces</summary>
+          <div class="trace">
+            <div class="trace-head">
+              <label for="signal-choice" id="signal-name"></label>
+              <select id="signal-choice" aria-label="Plotted quantity">
+                <option value="1">Right hand · box</option>
+                <option value="2">Right hand · hand truck</option>
+                <option value="0">Left hand · box</option>
+                <option value="height">Box height</option>
+              </select>
+            </div>
+            <div id="signal-plot" role="slider" tabindex="0" aria-label="Inspect recorded samples" aria-valuemin="0" aria-valuemax="160" aria-describedby="signal-note"></div>
+            <div class="trace-stats"><span>Time <output id="trace-time"></output></span><span>3D box position error <output id="position-error"></output></span></div>
+          </div>
+          <p class="note" id="signal-note"></p>
+        </details>
+      </details>
+    </article>
+    <article class="experiment" id="load-comparison">
+      <div class="row">
+        <h3>Can the policy sustain every hold?</h3>
+        <div class="switch" role="group" id="ppo-checkpoint" aria-label="Extended PPO checkpoint"></div>
+      </div>
+      <p class="explain">KIT and PPO use the same reference and reward. The bars count how many of the 48 validation cases ended with both objects delivered and the load requirement met for every hold.</p>
+      <div id="load-scorecards"></div>
+      <p id="load-finding" aria-live="polite"></p>
+      <p class="note" id="load-method"></p>
+      <details id="training">
+        <summary>Learning curves and training time</summary>
+        <p>KIT averaged 2.7 GPU hours per policy on one RTX PRO 6000 Blackwell. With the modified settings in Appendix C, extended PPO first delivered both objects in validation after using 10.4–17.6 times KIT’s transition budget.</p>
+        <div class="row">
+          <div id="curve-tasks" class="switch" role="group" aria-label="Validation task"></div>
+          <select id="curve-metric" aria-label="Validation metric"><option value="2">Delivery + load</option><option value="1">Delivery</option></select>
+        </div>
+        <div class="legend"><span>KIT</span><span>Extended PPO</span></div>
+        <div id="plot" tabindex="0" role="group" aria-label="Validation chart. Use the arrow keys to inspect checkpoints."></div>
+        <p class="note">As in Figure 4, only the PPO curve uses a seven-checkpoint moving average. The counts above use raw results.</p>
+      </details>
+      <p class="note">The <a href="#policy">test results</a> include grasp geometry and a separate experiment without contact supervision.</p>
+    </article>
+  </div>
+</section>
+<section id="skills" aria-labelledby="demo-heading">
+  <div class="wrap pad">
+    <p class="over">Simulation</p>
+    <h2 id="demo-heading">Loading and moving the carriers</h2>
+    <p class="lead">Each demonstration yields 256 training layouts, 48 validation layouts and 64 test layouts. The last panel shows one successful trial.</p>
+    <div class="task-row">
+      <div id="tasks" class="switch" role="group" aria-label="Simulated carrier"></div>
+      <a class="text-link" href="#inputs">Compare the three scenes <svg aria-hidden="true"><use href="#up"/></svg></a>
+    </div>
+    <p id="carrier-detail"></p>
+    <div id="demos" class="player"></div>
+    <p class="note" id="color-note"></p>
+    <div class="timeline" id="intervals">
+      <div class="row"><h3>Contact intervals</h3><div class="legend"><span>Box</span><span>Handle</span></div></div>
+      <div id="bands" class="bars"></div>
+      <p class="note">Select a hold to jump to its start in the human video. Robot timing can differ.</p>
+    </div>
+    <div class="panel closeups">
+    <div class="row"><h3>Handle grasps</h3><div class="switch" id="grip-tasks" role="group" aria-label="Handle detail"></div></div>
+    <div class="grasp-compare">
+      <div id="grips" role="group" aria-label="Compare with KIT"></div>
+      <div id="comparison"></div>
+    </div>
+    <p class="note"><b class="red">Red</b> shows a matching grasp and <b class="orange">orange</b> shows a miss. All three policies deliver the load here. Only KIT preserves the demonstrated handle grasp in both examples. PPO uses extended training and OmniRetarget uses its own reward.</p>
+  </div>
+  </div>
+</section>
+<section id="results" class="band" aria-labelledby="results-heading">
+  <div class="wrap pad">
+    <p class="over">Simulation results</p>
+    <h2 id="results-heading">Does the robot preserve the grasp?</h2>
+    <p class="lead">With the learner and reward fixed, KIT and OmniRetarget references both led to <strong>314 deliveries in 320 suitcase trials</strong>. The difference was how often the robot reproduced the grasp.</p>
+    <div class="feature">
+      <div class="comparison" id="case-study"></div>
+      <div class="finding">
+        <span class="stat">75.3<span>percentage points</span></span>
+        <h3>Success gap on the suitcase</h3>
+        <p>Among deliveries that met the load and box geometry criteria, 296 of 296 passed the handle check with KIT references, compared with 55 of 251 with OmniRetarget references.</p>
+        <button class="text-link" id="watch-grasp"><svg aria-hidden="true"><use href="#play"/></svg>Watch the KIT grasp in simulation</button>
+      </div>
+    </div>
+    <div class="panel" id="policy">
+      <div class="row">
+        <h3>Policy performance</h3>
+        <a id="csv" class="text-link" download="KIT-policy-results.csv"><svg><use href="#download"/></svg>CSV</a>
+      </div>
+      <div class="tabs" id="metrics" role="group" aria-label="Policy metric"></div>
+      <p id="definition"></p>
+      <div id="matrix"></div>
+      <p class="ablation-finding"><strong>Training without contact supervision.</strong> On the cart, the policy still delivered both objects in 96.2% of test trials. Full success fell from 83.8% to 0% when we removed contact supervision.</p>
+      <p class="note">We evaluate 64 shared test layouts with five matched draws of simulator conditions each (320 trials). For the two baselines with their own rewards, we use one draw per layout (64 trials).</p>
+      <details>
+        <summary>How we score each hold</summary>
+        <p>We exclude the first and last 0.5 seconds of each hold. For each hand, the normal load within 7.5 cm of the target patch center must reach 1 N for at least 80% of the remaining time. Separately, the palm must be within 5 mm of the object on the patch in at least 80% of sampled frames.</p>
+        <p>On a handle, a finger must also be within 5 mm of the same patch, with at least 90° between the palm and finger contact normals. We check geometry at 25 Hz. See <a href="https://arxiv.org/pdf/2612.37691#page=4" target="_blank" rel="noopener">Section IV-B</a> and <a href="https://arxiv.org/pdf/2612.37691#page=10" target="_blank" rel="noopener">Appendix D</a> for the full criteria.</p>
+      </details>
+    </div>
+  </div>
+</section>
+<section id="mocap" class="wrap pad" aria-labelledby="mocap-title">
+  <p class="over">Motion capture · OMOMO</p>
+  <h2 id="mocap-title">Can the retargeted hands support the box?</h2>
+  <p class="lead">We isolate retargeting by starting from human motion capture. These three examples show KIT’s robot references before policy learning.</p>
+  <div id="carries" class="player"></div>
+  <p class="carry-result">For this benchmark, we model the hands as two spherical palms, shown in teal. They must support the 5 kg box throughout the carry. Neither hand may penetrate the box by more than 3 mm in any frame. KIT met both requirements in <strong>80 of 112 OMOMO sequences (71.4%)</strong>.</p>
+  <details id="omomo-comparison">
+    <summary>Compare the human motion with five robot references</summary>
+    <p>All six views show OMOMO subject 7, sequence 024. The human reconstruction follows the recorded wrist motion and uses a neutral pose for the untracked fingers.</p>
+    <div class="comparison-head">
+      <div class="method-names"></div>
+      <div class="method-pair"><select aria-label="Human motion or baseline to compare with KIT"></select><span>KIT</span></div>
+    </div>
+    <div id="reference-player" class="player"></div>
+    <div class="carry-stops" role="group" aria-label="Pause at a stage of the motion">
+      <span>Pause at</span>
+      <button data-frame="15">Lift</button>
+      <button data-frame="64">Mid-carry</button>
+      <button data-frame="113">Set-down</button>
+    </div>
+    <p class="note">We ranked 109 shared sequences by palm proximity, penetration frequency and peak depth for each method. Sequence 024 came closest to the median ranks overall. HOI-Retarget uses its original 0.83× box scale.</p>
+  </details>
+  <details class="quality">
+    <summary>Reference metrics for all five methods (Table I)</summary>
+    <p>A hand can be close to the box while penetrating it. OMOMO feasibility therefore requires both the 3 mm limit for the entire clip and sufficient contact forces and torques throughout the carry at a friction coefficient of 0.9 or less.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Reference results by benchmark"><table id="reference"></table></div>
+    <p class="note">OMOMO contact measures how often both hands are within 5 mm of the box during the carry. Penetration measures the share of frames exceeding 3 mm over the whole clip. Geometry averages use 109 common sequences. Feasibility uses all 112, including three unsolved KIT sequences counted as infeasible.</p>
+    <p class="note">For the three carrier tasks, contact requires both proximity and limited penetration. Feasibility is the share of unsupported carry frames meeting both the force and penetration criteria, averaged equally across tasks.</p>
+  </details>
+</section>
+<section id="bibtex" aria-labelledby="cite-title">
+  <div class="wrap pad">
+    <div class="row">
+      <h2 id="cite-title">Citation</h2>
+      <button class="button" id="copy-bib"><svg><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+    </div>
+    <pre id="bib-text">@misc{kim2026keepintouch,
+  title = {{Keep-In-Touch (KIT): Preserving Task-Critical Contact in Humanoid Loco-Manipulation Using Generated Human Video}},
+  author = {Kim, Hojune and Subbiah, Vishal and Kondo, Kota and Johnson, Evonne and Chen, Timothy and Schwager, Mac},
+  year = {2026},
+  eprint = {2612.37691},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.37691}
+}</pre>
+  </div>
+</section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="#overview">KIT</a>
+  <span>Stanford University &nbsp;·&nbsp; Rovo Labs</span>
+  <a class="circle" href="#overview" aria-label="Back to top"><svg><use href="#up"/></svg></a>
+</footer>
+<dialog aria-labelledby="viewer-title" id="viewer">
+  <div class="row"><h3 id="viewer-title"></h3><button class="circle" aria-label="Close video"><svg><use href="#close"/></svg></button></div>
+  <video controls muted playsinline></video>
+</dialog>
 </body>
 </html>
