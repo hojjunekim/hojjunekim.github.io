@@ -300,7 +300,7 @@ years: [2026, 2024]
 
 ---
 
-### __Fun Facts__
+### __Beyond Research__
 
 
 <ol class="project_list">
