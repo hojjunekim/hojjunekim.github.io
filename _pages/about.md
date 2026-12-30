@@ -56,7 +56,7 @@ years: [2026, 2024]
     <div class="bibtwo" style="float: left; box-sizing: border-box; width: 80%">
       <div style="font-size: 18px;"><strong>Stanford University</strong></div>
       <span><i>M.S./Ph.D. in Aeronautics and Astronautics</i></span>
-      <span>GPA: <b>4.17/4.30</b></span>
+      <span>GPA: <b>4.14/4.30</b></span>
     </div>
     <div class="col proj_year" style="width: 20%;">Sept. 2025 - Present</div>
   </div>
